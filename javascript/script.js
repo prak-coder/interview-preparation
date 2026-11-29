@@ -690,16 +690,24 @@ console.log(
     num,
   ),
 );
-console.log(globalThis);*/
-const id = setInterval(
-  function (x) {
-    const start = new Date();
-    console.log(
-      `${start.getHours()}:${start.getMinutes()}:${start.getSeconds()}`,
-    );
-    console.log(x);
-  },
-  1000,
-  5,
-);
-clearTimeout;
+// console.log(globalThis);*/
+// const id = setInterval(
+//   function (x) {
+//     const start = new Date();
+//     console.log(
+//       `${start.getHours()}:${start.getMinutes()}:${start.getSeconds()}`,
+//     );
+//     console.log(x);
+//   },
+//   1000,
+//   5,
+// );
+const a = {
+  x: 5,
+  y: 6,
+};
+const [key, value] = Object.entries(a);
+console.log(key[0]);
+console.log(key[1]);
+console.log(value[0]);
+console.log(value[1]);

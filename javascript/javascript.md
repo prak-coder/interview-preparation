@@ -435,3 +435,43 @@ Numbers, Dates, Intl and Timers
       -const timerID = setTimeout(callback,timemillsec,argumentstocallback)  clearTimeout(timerID);
       const intervalID = setInterval(callback,timemillsec,argumentstocallback)  clearInterval(timerID);
       
+Object-Oriented Programming (OOP) With JavaScript
+   -OOP general
+      -paradigm(how code is organized)
+      -use objs to model realworld(user) or abstract features(html compo)
+      -data and behaviour in single block
+      -in oops obj are self contained blocks of code
+      -objs are building blocks and interact with one another
+      -interaction using public(api):methods that code outside of obj use to communicate with obj
+      -oops dev to flexible and easy to maintain code (avoid spagetti code)
+      -functional progr another paradigm (avoid spagetti code)
+      -both oops and funct paradigm are for humans to read understand organize maintain and expand(code) and  features..
+   traditional oops
+      -class(blueprint) has prop and behaviour eg class User{name,email,password,login(),sendmsg()} const troy = new User().. troy is an instance of class.. many instances from one class
+   4 fundamental principle of oops(AEIP)
+      Abstraction 
+         -hide low level details from the user eg(addEventListener),highlevl lang,
+      Encapsulation 
+         -keep some props and methods private not accessible from outside class
+      Inheritance
+         -user and admin have lot of common prop and method so to avoid duplicate code
+         -user class(parent) and admin(child) class inherit from user class
+       Polymorphism
+         -a child class can override some methods from its parent class
+   OOP in js
+      -objs are linked to a prototype obj
+      -prototype inheritance:the prototype contains the methods that are accessible to all objs linked to the prototype
+      -behaviour is delegated to the linked prototype object
+      -const num=[1,2,3] num.map ==> from Array.prototype.map()
+      -Array.prototype is the prototype of all array objs in js
+   3 ways of implementing prototype inheritance in js
+      1.constructor function
+         -create obj from func
+         -this how built-in objs like arr,set,map implemented
+      2.ES6 class
+         -class keyword
+         -syntax sugar bts use constructor func
+         -Es6 class doesnot behave like traditional class 
+      3.Object.create()
+         -easy and straightforward way of linking obj to prototype obj
+
