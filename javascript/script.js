@@ -702,12 +702,37 @@ console.log(
 //   1000,
 //   5,
 // );
-const a = {
-  x: 5,
-  y: 6,
+// const a = {
+//   x: 5,
+//   y: 6,
+// };
+// const [key, value] = Object.entries(a);
+// console.log(key[0]);
+// console.log(key[1]);
+// console.log(value[0]);
+// console.log(value[1]);
+
+// function Person(firstName, birthYear) {
+//   console.log(this);
+// }
+const Person = function (firstName, birthYear) {
+  this.firstName = firstName;
+  this.birthYear = birthYear;
 };
-const [key, value] = Object.entries(a);
-console.log(key[0]);
-console.log(key[1]);
-console.log(value[0]);
-console.log(value[1]);
+// const Person = (firstName, birthYear) => console.log(this);
+const troy = new Person("troy", 1996);
+Person.prototype.calcAge = function () {
+  console.log(2020 - this.birthYear);
+};
+console.log(troy.calcAge());
+const britta = new Person("britta", 1985);
+console.log(britta.calcAge());
+console.log(troy.__proto__ === Person.prototype);
+console.log(Person.prototype.isPrototypeOf(troy));
+console.log(Array.prototype.isPrototypeOf([4, 5, 6]));
+console.log(Object.prototype.isPrototypeOf(Person.prototype));
+console.log(Object.prototype.isPrototypeOf(Array.prototype));
+console.log(Person);
+Person.prototype.species = "homo sapiens";
+console.log(troy.hasOwnProperty("birthYear"));
+console.log(troy.hasOwnProperty("species"));

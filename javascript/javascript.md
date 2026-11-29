@@ -474,4 +474,21 @@ Object-Oriented Programming (OOP) With JavaScript
          -Es6 class doesnot behave like traditional class 
       3.Object.create()
          -easy and straightforward way of linking obj to prototype obj
+   constructor function
+      -just a regular function diff is use new operator to call the func 
+      -can be function exp or dec no arrow fuct bcs need this 
+      -use Capital letter for constructor func convention
+      4steps
+         1.new {} created
+         2.func called with this={}
+         3.{}--linked to prototype
+         4.func automatically return {} 
+      -the new objs created from person are instances 
+      -dont create methods on constructor bcs all instances will have copy of it
+      -use Person.prototype.calcAge now all Person instances with get acess to calcAge method (but not copies of code in inst)
+      -Person.prototype is a obj
+      -console.log(troy.__proto__ === Person.prototype);
+      -can also set property on Person.prototype too
+      -Person.prototype.species = "homo sapiens";
+      -troy.hasOwnProperty("species")will be false
 
