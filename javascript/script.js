@@ -715,24 +715,41 @@ console.log(
 // function Person(firstName, birthYear) {
 //   console.log(this);
 // }
-const Person = function (firstName, birthYear) {
-  this.firstName = firstName;
-  this.birthYear = birthYear;
-};
-// const Person = (firstName, birthYear) => console.log(this);
+// const Person = function (firstName, birthYear) {
+//   this.firstName = firstName;
+//   this.birthYear = birthYear;
+// };
+// // const Person = (firstName, birthYear) => console.log(this);
+// const troy = new Person("troy", 1996);
+// Person.prototype.calcAge = function () {
+//   console.log(2020 - this.birthYear);
+// };
+// console.log(troy.calcAge());
+// const britta = new Person("britta", 1985);
+// console.log(britta.calcAge());
+// console.log(troy.__proto__ === Person.prototype);
+// // console.log(Person.prototype.isPrototypeOf(troy));
+// // console.log(Array.prototype.isPrototypeOf([4, 5, 6]));
+// // console.log(Object.prototype.isPrototypeOf(Person.prototype));
+// // console.log(Object.prototype.isPrototypeOf(Array.prototype));
+// // console.log(Person);
+// Person.prototype.species = "homo sapiens";
+// // console.log(troy.hasOwnProperty("birthYear"));
+// // console.log(troy.hasOwnProperty("species"));
+// console.log(troy.__proto__.__proto__.__proto__);
+// console.log([1, 2].__proto__.__proto__.__proto__);
+
+class Person {
+  constructor(firstName, birthYear) {
+    this.firstName = firstName;
+    this.birthYear = birthYear;
+  }
+  calcAge() {
+    return 2037 - this.birthYear;
+  }
+}
 const troy = new Person("troy", 1996);
-Person.prototype.calcAge = function () {
-  console.log(2020 - this.birthYear);
-};
 console.log(troy.calcAge());
-const britta = new Person("britta", 1985);
-console.log(britta.calcAge());
 console.log(troy.__proto__ === Person.prototype);
-console.log(Person.prototype.isPrototypeOf(troy));
-console.log(Array.prototype.isPrototypeOf([4, 5, 6]));
-console.log(Object.prototype.isPrototypeOf(Person.prototype));
-console.log(Object.prototype.isPrototypeOf(Array.prototype));
-console.log(Person);
-Person.prototype.species = "homo sapiens";
-console.log(troy.hasOwnProperty("birthYear"));
-console.log(troy.hasOwnProperty("species"));
+console.log(Person.prototype.__proto__ === Object.prototype);
+console.log(Object.prototype.__proto__);

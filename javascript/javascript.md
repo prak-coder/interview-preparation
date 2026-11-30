@@ -478,6 +478,7 @@ Object-Oriented Programming (OOP) With JavaScript
       -just a regular function diff is use new operator to call the func 
       -can be function exp or dec no arrow fuct bcs need this 
       -use Capital letter for constructor func convention
+
       4steps
          1.new {} created
          2.func called with this={}
@@ -488,7 +489,10 @@ Object-Oriented Programming (OOP) With JavaScript
       -use Person.prototype.calcAge now all Person instances with get acess to calcAge method (but not copies of code in inst)
       -Person.prototype is a obj
       -console.log(troy.__proto__ === Person.prototype);
+      -console.log(Array.prototype.isPrototypeOf([4, 5, 6]));
       -can also set property on Person.prototype too
       -Person.prototype.species = "homo sapiens";
       -troy.hasOwnProperty("species")will be false
+      -console.log([1, 2].__proto__.__proto__.__proto__);null
+   ES6 classes
 
