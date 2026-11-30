@@ -755,12 +755,60 @@ console.log(
 // console.log(Person.prototype.__proto__ === Object.prototype);
 // console.log(Object.prototype.__proto__);
 // console.log(troy.species);
-const PersonProto = {
-  calcAge() {
-    console.log(2037 - this.birthyear);
-  },
-};
-const abed = Object.create(PersonProto);
-abed.name = "abed";
-abed.birthyear = 1990;
-abed.calcAge();
+// const PersonProto = {
+//   calcAge() {
+//     console.log(2037 - this.birthyear);
+//   },
+// };
+// const abed = Object.create(PersonProto);
+// abed.name = "abed";
+// abed.birthyear = 1990;
+// abed.calcAge();
+
+//exercise
+class Book {
+  isCheckedOut;
+  constructor(title, author, pages) {
+    this.title = title;
+    this.author = author;
+    this.pages = pages;
+    isCheckedOut = false;
+  }
+  toggleCheckOutStatus() {
+    isCheckedOut = !isCheckedOut;
+  }
+  getSummary() {
+    return `${this.title} (${this.pages} pages) -${this.isCheckedOut ? "Available" : "Checked Out"}`;
+  }
+}
+
+class EBook extends Book {
+  constructor(title, author, pages, fileSize) {
+    super(title, author, pages);
+    this.fileSize = fileSize;
+  }
+  download() {
+    console.log(`Downloading [${this.title}] ([${this.fileSize}] MB)...`);
+  }
+  getSummary() {
+    return super.getSummary() + "[Digital Edition]";
+  }
+}
+
+class Library {
+  books;
+  constructor() {
+    this.books = [];
+  }
+  addBook(book) {
+    this.books.push(book);
+  }
+  listAvailableBooks() {
+    const availablebooks = this.books.filter(
+      (book) => book.isCheckedOut === false,
+    );
+    availablebooks.forEach((book) => {
+      book.getSummary();
+    });
+  }
+}

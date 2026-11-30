@@ -535,6 +535,7 @@ Object-Oriented Programming (OOP) With JavaScript
          -least used way 
       
       inheritance
+      1.
       -using constructor 
       const Student =function(fullname,birthYear,course){
            Person()--this undefined
@@ -543,3 +544,19 @@ Object-Oriented Programming (OOP) With JavaScript
       Student.prototype = Object.create(Person.prototype)// not directly 
       also  Student.prototype.__proto__ =Person.prototype dont mutation and slow 
       class Student extends Person does bts Object.setPrototypeOf(Student.prototype, Person.prototype);
+      2.
+       class Person{} same 
+       class Student extends Person{
+             constructor(fullname,birthYear,course){
+               super(fullname,birthYear);
+               this.course =course;
+             }
+            }
+      3
+         const StudentProto = Object.create(PersonProto)
+         const ray=Object.create(StudentProto)
+Encapsulation in classes
+      -deposit(val){this.movements.push(val)} withdraw(val){this.deposit(-val)}
+      -deposit and withdraw are API used to intreact with Account class
+      -#before method or prop to make it private 
+      -acc.deposit(100).withdraw(50).requestloan(1000).withdraw(500) return this at end of methods for chaining to work
