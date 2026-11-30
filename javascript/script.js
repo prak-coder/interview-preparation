@@ -772,13 +772,13 @@ class Book {
     this.title = title;
     this.author = author;
     this.pages = pages;
-    isCheckedOut = false;
+    this.isCheckedOut = false;
   }
   toggleCheckOutStatus() {
-    isCheckedOut = !isCheckedOut;
+    this.isCheckedOut = !this.isCheckedOut;
   }
   getSummary() {
-    return `${this.title} (${this.pages} pages) -${this.isCheckedOut ? "Available" : "Checked Out"}`;
+    return `${this.title} by ${this.author} (${this.pages} pages) -${this.isCheckedOut ? "Checked Out" : "Available"}`;
   }
 }
 
@@ -788,7 +788,7 @@ class EBook extends Book {
     this.fileSize = fileSize;
   }
   download() {
-    console.log(`Downloading [${this.title}] ([${this.fileSize}] MB)...`);
+    console.log(`Downloading ${this.title} (${this.fileSize} MB)...`);
   }
   getSummary() {
     return super.getSummary() + "[Digital Edition]";
@@ -807,8 +807,31 @@ class Library {
     const availablebooks = this.books.filter(
       (book) => book.isCheckedOut === false,
     );
-    availablebooks.forEach((book) => {
-      book.getSummary();
+    return availablebooks.forEach((book) => {
+      console.log(book.getSummary());
     });
   }
+  static comparePages(bookA, bookB) {
+    return bookA.pages > bookB.pages ? bookA.title : bookB.title;
+  }
 }
+// --- YOUR CODE HERE ---
+
+// --- TEST CASES ---
+const book1 = new Book("Dune", "Frank Herbert", 412);
+const ebook1 = new EBook("Atomic Habits", "James Clear", 320, 4.5);
+
+const myLibrary = new Library();
+myLibrary.addBook(book1);
+myLibrary.addBook(ebook1);
+
+book1.toggleCheckOutStatus();
+console.log(book1.getSummary()); // Dune by Frank Herbert (412 pages) - Checked Out
+console.log(ebook1.getSummary()); // Atomic Habits by James Clear (320 pages) - Available [Digital Edition]
+
+ebook1.download(); // Downloading Atomic Habits (4.5 MB)...
+
+console.log("\nAvailable Books:");
+myLibrary.listAvailableBooks(); // Should only list Atomic Habits
+
+console.log("\nLonger Book:", Library.comparePages(book1, ebook1)); // Dune
