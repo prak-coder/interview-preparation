@@ -739,17 +739,28 @@ console.log(
 // console.log(troy.__proto__.__proto__.__proto__);
 // console.log([1, 2].__proto__.__proto__.__proto__);
 
-class Person {
-  constructor(firstName, birthYear) {
-    this.firstName = firstName;
-    this.birthYear = birthYear;
-  }
+// class Person {
+//   constructor(firstName, birthYear) {
+//     this.firstName = firstName;
+//     this.birthYear = birthYear;
+//   }
+//   calcAge() {
+//     return 2037 - this.birthYear;
+//   }
+//   species = "homosapiens";
+// }
+// const troy = new Person("troy", 1996);
+// console.log(troy.calcAge());
+// console.log(troy.__proto__ === Person.prototype);
+// console.log(Person.prototype.__proto__ === Object.prototype);
+// console.log(Object.prototype.__proto__);
+// console.log(troy.species);
+const PersonProto = {
   calcAge() {
-    return 2037 - this.birthYear;
-  }
-}
-const troy = new Person("troy", 1996);
-console.log(troy.calcAge());
-console.log(troy.__proto__ === Person.prototype);
-console.log(Person.prototype.__proto__ === Object.prototype);
-console.log(Object.prototype.__proto__);
+    console.log(2037 - this.birthyear);
+  },
+};
+const abed = Object.create(PersonProto);
+abed.name = "abed";
+abed.birthyear = 1990;
+abed.calcAge();

@@ -495,4 +495,51 @@ Object-Oriented Programming (OOP) With JavaScript
       -troy.hasOwnProperty("species")will be false
       -console.log([1, 2].__proto__.__proto__.__proto__);null
    ES6 classes
+      -class can be declaration or expression (special func)
+      -class Person {
+         constructor(firstName, birthYear) {
+            this.firstName = firstName;
+            this.birthYear = birthYear;
+         }
+         calcAge() {
+            return 2037 - this.birthYear;
+         }
+         }
+      -methods are on Person.prototype 
+      -syntax sugar work with constructor bts console.log(troy.__proto__ === Person.prototype);still true
+      -looks nice as one code block instead of .prototype
+      -class are not hoisted
+      -class first class citizen
+      -class exec always in strict mode
+      
+      setter and getter
+       -set and get on obj literal and class
+       -use to get or set on class can do data validation
+       -set fullname(name){logic _fullname=name} get fullname(){this._fullname} objins.fullname,
+      
+      static method
+         -Array.from eg not attached to prototype but to constructor
+         -Person.hey =function(){} not availabe on inst in class===> static hey(){}
 
+      Object.create
+         -create a literal proto PersonProto
+         -const PersonProto = {
+                  calcAge() {
+                     console.log(2037 - this.birthyear);
+                  },
+                  };
+                  const abed = Object.create(PersonProto);
+                  abed.name = "abed";
+                  abed.birthyear = 1990;
+                  abed.calcAge();
+         -least used way 
+      
+      inheritance
+      -using constructor 
+      const Student =function(fullname,birthYear,course){
+           Person()--this undefined
+           Person.call(this,fullname,birthYear)
+      }
+      Student.prototype = Object.create(Person.prototype)// not directly 
+      also  Student.prototype.__proto__ =Person.prototype dont mutation and slow 
+      class Student extends Person does bts Object.setPrototypeOf(Student.prototype, Person.prototype);
