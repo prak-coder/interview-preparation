@@ -766,72 +766,116 @@ console.log(
 // abed.calcAge();
 
 //exercise
-class Book {
-  isCheckedOut;
-  constructor(title, author, pages) {
-    this.title = title;
-    this.author = author;
-    this.pages = pages;
-    this.isCheckedOut = false;
+// class Book {
+//   isCheckedOut;
+//   constructor(title, author, pages) {
+//     this.title = title;
+//     this.author = author;
+//     this.pages = pages;
+//     this.isCheckedOut = false;
+//   }
+//   toggleCheckOutStatus() {
+//     this.isCheckedOut = !this.isCheckedOut;
+//   }
+//   getSummary() {
+//     return `${this.title} by ${this.author} (${this.pages} pages) -${this.isCheckedOut ? "Checked Out" : "Available"}`;
+//   }
+// }
+
+// class EBook extends Book {
+//   constructor(title, author, pages, fileSize) {
+//     super(title, author, pages);
+//     this.fileSize = fileSize;
+//   }
+//   download() {
+//     console.log(`Downloading ${this.title} (${this.fileSize} MB)...`);
+//   }
+//   getSummary() {
+//     return super.getSummary() + "[Digital Edition]";
+//   }
+// }
+
+// class Library {
+//   books;
+//   constructor() {
+//     this.books = [];
+//   }
+//   addBook(book) {
+//     this.books.push(book);
+//   }
+//   listAvailableBooks() {
+//     const availablebooks = this.books.filter(
+//       (book) => book.isCheckedOut === false,
+//     );
+//     return availablebooks.forEach((book) => {
+//       console.log(book.getSummary());
+//     });
+//   }
+//   static comparePages(bookA, bookB) {
+//     return bookA.pages > bookB.pages ? bookA.title : bookB.title;
+//   }
+// }
+// // --- YOUR CODE HERE ---
+
+// // --- TEST CASES ---
+// const book1 = new Book("Dune", "Frank Herbert", 412);
+// const ebook1 = new EBook("Atomic Habits", "James Clear", 320, 4.5);
+
+// const myLibrary = new Library();
+// myLibrary.addBook(book1);
+// myLibrary.addBook(ebook1);
+
+// book1.toggleCheckOutStatus();
+// console.log(book1.getSummary()); // Dune by Frank Herbert (412 pages) - Checked Out
+// console.log(ebook1.getSummary()); // Atomic Habits by James Clear (320 pages) - Available [Digital Edition]
+
+// ebook1.download(); // Downloading Atomic Habits (4.5 MB)...
+
+// console.log("\nAvailable Books:");
+// myLibrary.listAvailableBooks(); // Should only list Atomic Habits
+
+// console.log("\nLonger Book:", Library.comparePages(book1, ebook1)); // Dune
+
+function getLocation() {
+  // Check if Geolocation is supported
+  if (!navigator.geolocation) {
+    console.error("Geolocation is not supported by your browser.");
+    return;
   }
-  toggleCheckOutStatus() {
-    this.isCheckedOut = !this.isCheckedOut;
-  }
-  getSummary() {
-    return `${this.title} by ${this.author} (${this.pages} pages) -${this.isCheckedOut ? "Checked Out" : "Available"}`;
-  }
+
+  // Request the current position
+  navigator.geolocation.getCurrentPosition(
+    (position) => {
+      const latitude = position.coords.latitude;
+      const longitude = position.coords.longitude;
+      const accuracy = position.coords.accuracy; // in meters
+
+      console.log(`Latitude: ${latitude}, Longitude: ${longitude}`);
+      console.log(`Accuracy: within ${accuracy} meters`);
+    },
+    (error) => {
+      switch (error.code) {
+        case error.PERMISSION_DENIED:
+          console.error("User denied the request for Geolocation.");
+          break;
+        case error.POSITION_UNAVAILABLE:
+          console.error("Location information is unavailable.");
+          break;
+        case error.TIMEOUT:
+          console.error("The request to get user location timed out.");
+          break;
+        default:
+          console.error("An unknown error occurred.");
+          break;
+      }
+    },
+    {
+      enableHighAccuracy: true, // Use GPS if available
+      timeout: 20000, // Wait max 10 seconds
+      maximumAge: 0, // Do not use a cached position
+    },
+  );
 }
 
-class EBook extends Book {
-  constructor(title, author, pages, fileSize) {
-    super(title, author, pages);
-    this.fileSize = fileSize;
-  }
-  download() {
-    console.log(`Downloading ${this.title} (${this.fileSize} MB)...`);
-  }
-  getSummary() {
-    return super.getSummary() + "[Digital Edition]";
-  }
-}
-
-class Library {
-  books;
-  constructor() {
-    this.books = [];
-  }
-  addBook(book) {
-    this.books.push(book);
-  }
-  listAvailableBooks() {
-    const availablebooks = this.books.filter(
-      (book) => book.isCheckedOut === false,
-    );
-    return availablebooks.forEach((book) => {
-      console.log(book.getSummary());
-    });
-  }
-  static comparePages(bookA, bookB) {
-    return bookA.pages > bookB.pages ? bookA.title : bookB.title;
-  }
-}
-// --- YOUR CODE HERE ---
-
-// --- TEST CASES ---
-const book1 = new Book("Dune", "Frank Herbert", 412);
-const ebook1 = new EBook("Atomic Habits", "James Clear", 320, 4.5);
-
-const myLibrary = new Library();
-myLibrary.addBook(book1);
-myLibrary.addBook(ebook1);
-
-book1.toggleCheckOutStatus();
-console.log(book1.getSummary()); // Dune by Frank Herbert (412 pages) - Checked Out
-console.log(ebook1.getSummary()); // Atomic Habits by James Clear (320 pages) - Available [Digital Edition]
-
-ebook1.download(); // Downloading Atomic Habits (4.5 MB)...
-
-console.log("\nAvailable Books:");
-myLibrary.listAvailableBooks(); // Should only list Atomic Habits
-
-console.log("\nLonger Book:", Library.comparePages(book1, ebook1)); // Dune
+// Call the function (best triggered by a user action like a button click)
+getLocation();

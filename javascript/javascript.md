@@ -560,3 +560,6 @@ Encapsulation in classes
       -deposit and withdraw are API used to intreact with Account class
       -#before method or prop to make it private 
       -acc.deposit(100).withdraw(50).requestloan(1000).withdraw(500) return this at end of methods for chaining to work
+
+Mapty app geolocation and external lib
+   -
