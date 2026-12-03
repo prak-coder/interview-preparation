@@ -508,7 +508,7 @@ Object-Oriented Programming (OOP) With JavaScript
       -methods are on Person.prototype 
       -syntax sugar work with constructor bts console.log(troy.__proto__ === Person.prototype);still true
       -looks nice as one code block instead of .prototype
-      -class are not hoisted
+      -class are not hoisted(hoisted but unintialized)
       -class first class citizen
       -class exec always in strict mode
       
