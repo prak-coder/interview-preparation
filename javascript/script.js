@@ -836,46 +836,52 @@ console.log(
 
 // console.log("\nLonger Book:", Library.comparePages(book1, ebook1)); // Dune
 
-function getLocation() {
-  // Check if Geolocation is supported
-  if (!navigator.geolocation) {
-    console.error("Geolocation is not supported by your browser.");
-    return;
-  }
+// function getLocation() {
+//   // Check if Geolocation is supported
+//   if (!navigator.geolocation) {
+//     console.error("Geolocation is not supported by your browser.");
+//     return;
+//   }
 
-  // Request the current position
-  navigator.geolocation.getCurrentPosition(
-    (position) => {
-      const latitude = position.coords.latitude;
-      const longitude = position.coords.longitude;
-      const accuracy = position.coords.accuracy; // in meters
+//   // Request the current position
+//   navigator.geolocation.getCurrentPosition(
+//     (position) => {
+//       const latitude = position.coords.latitude;
+//       const longitude = position.coords.longitude;
+//       const accuracy = position.coords.accuracy; // in meters
 
-      console.log(`Latitude: ${latitude}, Longitude: ${longitude}`);
-      console.log(`Accuracy: within ${accuracy} meters`);
-    },
-    (error) => {
-      switch (error.code) {
-        case error.PERMISSION_DENIED:
-          console.error("User denied the request for Geolocation.");
-          break;
-        case error.POSITION_UNAVAILABLE:
-          console.error("Location information is unavailable.");
-          break;
-        case error.TIMEOUT:
-          console.error("The request to get user location timed out.");
-          break;
-        default:
-          console.error("An unknown error occurred.");
-          break;
-      }
-    },
-    {
-      enableHighAccuracy: true, // Use GPS if available
-      timeout: 20000, // Wait max 10 seconds
-      maximumAge: 0, // Do not use a cached position
-    },
-  );
-}
+//       console.log(`Latitude: ${latitude}, Longitude: ${longitude}`);
+//       console.log(`Accuracy: within ${accuracy} meters`);
+//     },
+//     (error) => {
+//       switch (error.code) {
+//         case error.PERMISSION_DENIED:
+//           console.error("User denied the request for Geolocation.");
+//           break;
+//         case error.POSITION_UNAVAILABLE:
+//           console.error("Location information is unavailable.");
+//           break;
+//         case error.TIMEOUT:
+//           console.error("The request to get user location timed out.");
+//           break;
+//         default:
+//           console.error("An unknown error occurred.");
+//           break;
+//       }
+//     },
+//     {
+//       enableHighAccuracy: true, // Use GPS if available
+//       timeout: 20000, // Wait max 10 seconds
+//       maximumAge: 0, // Do not use a cached position
+//     },
+//   );
+// }
 
-// Call the function (best triggered by a user action like a button click)
-getLocation();
+// // Call the function (best triggered by a user action like a button click)
+// getLocation();
+
+// const request = new XMLHttpRequest();
+const req = fetch("https://catfact.ninja/breeds")
+  .then((res) => res.json())
+  .then((data) => console.log(data.data));
+// console.log(req);

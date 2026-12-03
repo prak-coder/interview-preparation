@@ -601,3 +601,9 @@ Asynchronous JavaScript_ Promises, Async_Await and AJAX
                         "skills": ["JavaScript", "HTML", "CSS"],
                         "middleName": null
                   }
+      -const request=new XMLHttpRequest()
+      -request.open('GET',URL) .. Public api auth,https,cors(yes/unknown)
+      -req.send() req.addEventListener('load',callback{
+                  const request1=new XMLHttpRequest() -- bcs want to control order how data arrive
+               }) .. callback hell.. to solve Promises
+      -const req = fetch('url') req-is a promise
