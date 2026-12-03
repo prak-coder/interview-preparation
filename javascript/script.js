@@ -881,7 +881,9 @@ console.log(
 // getLocation();
 
 // const request = new XMLHttpRequest();
-const req = fetch("https://catfact.ninja/breeds")
-  .then((res) => res.json())
-  .then((data) => console.log(data.data));
-// console.log(req);
+document.querySelector(".btn1").addEventListener("click", () => {
+  const req = fetch("https://catfact.ninja/breeds")
+    .then((res) => res.json())
+    .then((data) => console.log(data.data[0]))
+    .catch((err) => console.log(err));
+});

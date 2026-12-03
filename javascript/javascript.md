@@ -607,3 +607,21 @@ Asynchronous JavaScript_ Promises, Async_Await and AJAX
                   const request1=new XMLHttpRequest() -- bcs want to control order how data arrive
                }) .. callback hell.. to solve Promises
       -const req = fetch('url') req-is a promise
+   Promises
+      -an obj used as a placeholder for a future result of an async operation
+      or
+      -a container for a future value 
+      analogy:lottery ticket its a promise of money--lottery draw async --if correct money 
+     -we no longer need to rely on events and callback passed into async func to handle asynchronous results
+     -chain promises and escape call back hell
+   Promise Lifecycle
+      -at start pending state --- settled
+                              fullfilled(data)  vs rejected(user off line)
+      -we can handle these states in our code
+      -after fullfilled or rejected promise remains the same forever
+      -build promise(fetch doesit or new Promise)--consume promise(mostly done)
+   Consuming Promises 
+      -fetch(url).then(res=>res.json()).then((data) => console.log(data)) .json() is async and return promise
+      -to chain promise return new fetch then chain .then
+      -can use err as second arg in .then(res) or use .catch() at last
+      -finally() will be called always [eg.hide loding spinner]
