@@ -562,4 +562,42 @@ Encapsulation in classes
       -acc.deposit(100).withdraw(50).requestloan(1000).withdraw(500) return this at end of methods for chaining to work
 
 Mapty app geolocation and external lib
-   -
+   -leaflet lib,geolocation from naviagtor
+   -done using class inheritance this new call 
+   -can also be done procedurally
+
+Asynchronous JavaScript_ Promises, Async_Await and AJAX
+   Synchronous code
+      -most code is sync
+      -sync code exec line by line
+      -each line of code waits for the previous line to finish
+      -long running operation(eg.alert) block code execution
+   Asynchronous code
+      -Asynchronous code is exec after task that runs in background finishes 
+      -Asynchronous code is non-blocking
+      -execution doesnt wait for async task to finish (eg,timer with call back)
+      -callback func alone doenot make code async (eg:callbackFn in timer async )
+           -callbackFn in map sync 
+      const img =doc.get(); img.src=portrait.jpg(async) img.addEventListener('load',callbackFn)
+      -addEventListener doesnot auto make code async
+   AJAX Asynchronous javascript and XML
+      -allow to communicate with remote webservers in asnc way
+      -API piece of software used by other piece of software in order to allow apps to talk to each other
+      -API eg: DOM api,WEB api,geolocation api,own class api
+      -online api-that we can build ourselves 3rd party api(weather,currency conver data)
+            -no XML data format now most api provide JSON format like js obj but with keys in double quotes {
+                           "tourId": "1234",
+                           "price": 499,
+                           "isAvailable": true
+                     }
+                  -{
+                        "name": "Ravi",
+                        "age": 28,
+                        "isDeveloper": true,
+                        "address": {
+                           "city": "Chennai",
+                           "pin": 600001
+                        },
+                        "skills": ["JavaScript", "HTML", "CSS"],
+                        "middleName": null
+                  }
