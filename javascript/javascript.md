@@ -576,8 +576,8 @@ Asynchronous JavaScript_ Promises, Async_Await and AJAX
       -Asynchronous code is exec after task that runs in background finishes 
       -Asynchronous code is non-blocking
       -execution doesnt wait for async task to finish (eg,timer with call back)
-      -callback func alone doenot make code async (eg:callbackFn in timer async )
-           -callbackFn in map sync 
+      -callback func alone doesnot make code async (eg:callbackFn in timer async )
+           -callbackFn in arr.map sync 
       const img =doc.get(); img.src=portrait.jpg(async) img.addEventListener('load',callbackFn)
       -addEventListener doesnot auto make code async
    AJAX Asynchronous javascript and XML
@@ -624,4 +624,64 @@ Asynchronous JavaScript_ Promises, Async_Await and AJAX
       -fetch(url).then(res=>res.json()).then((data) => console.log(data)) .json() is async and return promise
       -to chain promise return new fetch then chain .then
       -can use err as second arg in .then(res) or use .catch() at last
-      -finally() will be called always [eg.hide loding spinner]
+      -finally() will be called always [eg.hide loading spinner]
+   Building a  simple Promise
+            -const lotteryPromise = new Promise(function (resolve, reject) {
+               setTimeout(() => {
+                  if (Math.random() * 1 >= 0.5) {
+                     resolve("you won the lottery");
+                  } else {
+                     reject("you just wasted your money");
+                  }
+               }, 2000);
+               console.log("lottery number draw...");
+               }); //building 
+               lotteryPromise
+               .then((res) => console.log(res))
+               .catch((err) => {
+                  return console.error(err);
+               });//consuming promise
+
+               //promisifying setTimeout
+            const wait = function (seconds) {
+            return new Promise(function (resolve) {
+               //timer never reject so no second para
+               setTimeout(resolve, seconds * 1000);
+            });
+            };
+            wait(1)
+            .then(() => {
+               console.log("1 second passed");
+               return wait(1);
+            })
+            .then(() => {
+               console.log("2 seconds passed");
+               return wait(1);
+            })
+            .then(() => {
+               console.log("3 seconds passed");
+               return wait(1);
+            })
+            .then(() => {
+               console.log("4 seconds passed");
+               return wait(1);
+            });
+      -directly resolve or reject 
+            Promise.resolve("resolved").then((x) => console.log(x));
+            Promise.reject(new Error("crashed")).catch((x) => console.error(x));
+   Async_Await
+         const catchAsync = function (fn) {
+            return function (...args) {
+               return fn(...args).catch((err) => {
+                  console.error("Caught an error:", err.message);
+               });
+            };//a design pattern for readability instead of numerous try_catch blocks
+
+            };
+            const getCatBreeds = catchAsync(async function () {
+            const res = await fetch("https://catfact.ninja/breeds");
+            if (!res.ok) throw new Error(`HTTP Error: ${res.status}`);
+            const result = await res.json();
+            result.data.forEach((cat) => console.log(cat.breed));
+            });
+            getCatBreeds();

@@ -881,9 +881,94 @@ console.log(
 // getLocation();
 
 // const request = new XMLHttpRequest();
-document.querySelector(".btn1").addEventListener("click", () => {
-  const req = fetch("https://catfact.ninja/breeds")
-    .then((res) => res.json())
-    .then((data) => console.log(data.data[0]))
-    .catch((err) => console.log(err));
+// document.querySelector(".btn1").addEventListener("click", () => {
+//   const req = fetch("https://catfact.ninja/breeds")
+//     .then((res) => res.json())
+//     .then((data) => console.log(data.data[0]))
+//     .catch((err) => console.log(err));
+// });
+// const lotteryPromise = new Promise(function (resolve, reject) {
+//   setTimeout(() => {
+//     if (Math.random() * 1 >= 0.5) {
+//       resolve("you won the lottery");
+//     } else {
+//       reject("you just wasted your money");
+//     }
+//   }, 2000);
+//   console.log("lottery number draw...");
+// });
+// lotteryPromise
+//   .then((res) => console.log(res))
+//   .catch((err) => {
+//     return console.error(err);
+//   });
+
+//call back hell
+// setTimeout(() => {
+//   console.log("1 second passed");
+//   setTimeout(() => {
+//     console.log("2 seconds passed");
+//     setTimeout(() => {
+//       console.log("3 seconds passed");
+//       setTimeout(() => {
+//         console.log("4 seconds passed");
+//       }, 4000);
+//     }, 3000);
+//   }, 2000);
+// }, 1000);
+
+// //promisifying setTimeout
+// const wait = function (seconds) {
+//   return new Promise(function (resolve) {
+//     //timer never reject so no second para
+//     setTimeout(resolve, seconds * 1000);
+//   });
+// };
+
+// wait(1)
+//   .then(() => {
+//     console.log("1 second passed");
+//     return wait(1);
+//   })
+//   .then(() => {
+//     console.log("2 seconds passed");
+//     return wait(1);
+//   })
+//   .then(() => {
+//     console.log("3 seconds passed");
+//     return wait(1);
+//   })
+//   .then(() => {
+//     console.log("4 seconds passed");
+//     return wait(1);
+//   });
+// Promise.resolve("resolved").then((x) => console.log(x));
+// Promise.reject(new Error("crashed")).catch((x) => console.error(x));
+// const getCatBreeds = async function () {
+//   const res = await fetch("https://catfact.ninja/breeds");
+//   const result = await res.json();
+//   const data = result.data;
+//   data.map((cat) => {
+//     console.log(cat.breed);
+//   });
+// };
+// getCatBreeds();
+// console.log("1");
+
+const catchAsync = function (fn) {
+  return function (...args) {
+    return fn(...args).catch((err) => {
+      console.error("Caught an error:", err.message);
+    });
+  };
+};
+
+const getCatBreeds = catchAsync(async function () {
+  const res = await fetch("https://catfact.ninja/breeds");
+  if (!res.ok) throw new Error(`HTTP Error: ${res.status}`);
+
+  const result = await res.json();
+  result.data.forEach((cat) => console.log(cat.breed));
 });
+
+getCatBreeds();
