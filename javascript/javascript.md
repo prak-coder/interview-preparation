@@ -685,3 +685,22 @@ Asynchronous JavaScript_ Promises, Async_Await and AJAX
             result.data.forEach((cat) => console.log(cat.breed));
             });
             getCatBreeds();
+            -fetch() only rejects on network failures (e.g., offline), not on HTTP error statuses like 404 or 500. Checking res.ok ensures HTTP errors trigger your .catch() block.
+            -an async function always returns a promise, and await pauses only that function, not the whole program
+   Async IFEE    
+                  (async function () {
+                   const catBreeds = await getCatBreeds();
+                  console.log(catBreeds);
+                   })(); // if getCatBreeds returns data 
+                   //use await directly.. await is only valid in async functions and the top level bodies of modules  so i needed iffe
+   Promises in parallel
+      -getThreeCapitals('usa','germany','uk')-- await 3 times will run one after other
+      -use Promise.all([p1,p2,p3]) returns a promise data =await Promise.all([p1,p2,p3])
+      -one promise rejected it shortcircuits and return the rejected p
+   Promise combinators race allSettled,any
+      -Promise.race([p1,p2,p3]).. which promise settled(rej/full) wins the race
+      -Promise.race([p1,timer(sec)]).. timer =return new Promise.. so if p1 taken longer that sec it will lose race and timer wins
+      -Promise.allSettled([p1,p2,p3]).. returns arr of all promises and their values vs .all shortcircuits if one gets rejected
+      -Promise.any([p1,p2,p3]).. returns first fulfilled promise.. AggregateError all rejected
+  Newer additions
+      -Promise.withResolvers(),Promise.try(),Array.fromAsync()

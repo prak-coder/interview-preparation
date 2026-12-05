@@ -955,20 +955,57 @@ console.log(
 // getCatBreeds();
 // console.log("1");
 
+// const catchAsync = function (fn) {
+//   return function (...args) {
+//     return fn(...args).catch((err) => {
+//       console.error("Caught an error:", err.message);
+//     });
+//   };
+// };
+
+// const getCatBreeds = catchAsync(async function () {
+//   // const catBreeds =[]
+//   const res = await fetch("https://catfact.ninja/breeds");
+//   if (!res.ok) throw new Error(`HTTP Error: ${res.status}`);
+
+//   const result = await res.json();
+//   // result.data.forEach((cat) => console.log(cat.breed));
+//   return result.data.map((cat) => cat.breed);
+// });
+
+// (async function () {
+//   const catBreeds = await getCatBreeds();
+//   console.log(catBreeds);
+// })();
+// const catBreeds = await getCatBreeds();
+// console.log(catBreeds);
+
+// Promise.allSettled([
+//   Promise.resolve("1"),
+//   Promise.reject("error"),
+//   Promise.resolve("2"),
+// ]).then((res) => console.log(res));
+// Promise.all([
+//   Promise.resolve("1"),
+//   Promise.reject("error"),
+//   Promise.resolve("2"),
+// // ]).then((res) => console.log(res));
+// Promise.any([
+//   Promise.reject("1"),
+//   Promise.reject("error"),
+//   Promise.reject("2"),
+// ]).then((res) => console.log(res));
 const catchAsync = function (fn) {
   return function (...args) {
     return fn(...args).catch((err) => {
       console.error("Caught an error:", err.message);
     });
-  };
+  }; //a design pattern for readability instead of numerous try_catch blocks
 };
-
 const getCatBreeds = catchAsync(async function () {
   const res = await fetch("https://catfact.ninja/breeds");
   if (!res.ok) throw new Error(`HTTP Error: ${res.status}`);
-
   const result = await res.json();
   result.data.forEach((cat) => console.log(cat.breed));
 });
-
 getCatBreeds();
